@@ -2,7 +2,7 @@
 // Entrées : ENIGME (numéro), QUAND (« AAAA-MM-JJ HH:MM », heure de Paris, facultatif : maintenant).
 // Le numéro est vérifié avec ENIGMES_JSON (ou prive/enigmes.json) s'il est disponible.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
-import { parisNow, lireTrouvees, lireEnigmes, dateDeSortie, FICHIER_TROUVEES, DATE_RE, SORTIE } from "./enigmes.mjs";
+import { parisNow, lireTrouvees, lireEnigmes, dateDeSortie, FICHIER_TROUVEES, DATE_RE } from "./enigmes.mjs";
 
 const fail = (msg) => { console.error("Erreur : " + msg); process.exit(1); };
 const num = (process.env.ENIGME || "").trim();
@@ -22,8 +22,8 @@ if (txt) {
 if (trouvees[num]) fail(`l'énigme ${n} est déjà marquée trouvée (le ${trouvees[num].le}). Pour corriger, modifier ${FICHIER_TROUVEES}.`);
 if (n > 1 && !trouvees[String(n - 1)]) fail(`l'énigme ${n - 1} n'est pas encore trouvée : l'énigme ${n} ne peut pas l'être avant.`);
 const sortie = dateDeSortie(n - 1, trouvees, JSON.parse(readFileSync("dedale.json", "utf8")).fridays);
-if (!sortie || quand < `${sortie} ${SORTIE}`)
-  fail(`l'énigme ${n} n'était pas encore sortie le ${quand}${sortie ? ` (elle sort le ${sortie} à ${SORTIE})` : ""}.`);
+if (!sortie || quand < sortie)
+  fail(`l'énigme ${n} n'était pas encore sortie le ${quand}${sortie ? ` (elle est sortie le ${sortie})` : ""}.`);
 
 trouvees[num] = { le: quand };
 const trie = Object.fromEntries(Object.entries(trouvees).sort((a, b) => Number(a[0]) - Number(b[0])));

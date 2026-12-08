@@ -77,7 +77,7 @@ else {
   const sorties = liste.map((_, i) => dateDeSortie(i, trouvees, fridays));
   const visibles = [];
   for (let i = 0; i < liste.length; i++) {
-    if (!sorties[i] || `${sorties[i]} ${RELEASE}` > today) break; // les suivantes attendent celle-ci
+    if (!sorties[i] || sorties[i] > today) break; // les suivantes attendent celle-ci
     const { texte, mot, reponses } = liste[i], t = trouvees[String(i + 1)];
     const affiche = mot || reponses[0];
     if (t) visibles.push({ n: i + 1, texte, etat: "resolue", mot: affiche });
@@ -89,7 +89,7 @@ else {
   }
   const k = visibles.length;
   enigmes = { total: liste.length, liste: visibles,
-    // prochaine énigme : sa date si la précédente est trouvée, sinon null (elle attend la découverte)
+    // prochaine énigme : son moment de sortie (« AAAA-MM-JJ HH:MM ») si la précédente est trouvée, sinon null (elle attend la découverte)
     prochaine: k < liste.length ? { n: k + 1, date: sorties[k] } : null };
 }
 

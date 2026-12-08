@@ -10,7 +10,7 @@ on:
     # build.mjs ne publie la flèche qu'à partir de 20 h 30 à Paris : les passages trop tôt ne changent rien.
     - cron: "4,19,34,49 18-22 * * 5"
   # « Run workflow » : republie la page. Avec un numéro d'énigme, la marque d'abord comme trouvée
-  # (enigmes-trouvees.json est mis à jour et commité), ce qui affiche sa réponse à tous et programme la suivante.
+  # (enigmes-trouvees.json est mis à jour et commité), ce qui affiche sa réponse à tous et fait sortir la suivante tout de suite.
   workflow_dispatch:
     inputs:
       enigme:

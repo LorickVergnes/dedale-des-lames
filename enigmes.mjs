@@ -46,12 +46,12 @@ export function lireEnigmes(txt) {
   return e;
 }
 
-// Une énigme (à partir de la 2e) sort le premier vendredi de cours à 20 h 30 qui suit la découverte de la précédente.
-// La 1re sort le premier vendredi. Renvoie « AAAA-MM-JJ » ou null (précédente pas encore trouvée, ou plus de vendredi).
+// La 1re énigme sort le premier vendredi à 20 h 30. Chaque suivante sort dès que la précédente est validée
+// (au moment de la découverte inscrit dans enigmes-trouvees.json). Renvoie « AAAA-MM-JJ HH:MM » (heure de Paris)
+// ou null (précédente pas encore trouvée).
 export const SORTIE = "20:30";
 export function dateDeSortie(i, trouvees, fridays) {
-  if (i === 0) return fridays[0];
+  if (i === 0) return `${fridays[0]} ${SORTIE}`;
   const prec = trouvees[String(i)];
-  if (!prec) return null;
-  return fridays.find((f) => `${f} ${SORTIE}` > prec.le) || null;
+  return prec ? prec.le : null;
 }

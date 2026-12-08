@@ -461,7 +461,7 @@ dialog.modal.troll{width:min(560px,calc(100% - 32px))}
         <span class="kicker"><i class="fi fi-br-key"></i>Les fragments</span>
         <h2>Les énigmes du Dédale</h2>
       </div>
-      <p class="enig-intro">Sur la dernière dalle, des fragments d’inscription refont surface. Chacun cache un mot : trouve-le et écris-le ici. Si c’est le bon, le fragment te livre son secret. Envoie alors ta réponse en message privé à Lowgrick : une fois validée, elle s’affichera ici pour tout le monde, et le fragment suivant apparaîtra le vendredi de cours suivant, à 20 h 30.</p>
+      <p class="enig-intro">Sur la dernière dalle, des fragments d’inscription refont surface. Chacun cache un mot : trouve-le et écris-le ici. Si c’est le bon, le fragment te livre son secret. Envoie alors ta réponse en message privé à Lowgrick : une fois validée, elle s’affichera ici pour tout le monde, et le fragment suivant apparaîtra aussitôt.</p>
       <div class="frags" id="frags"></div>
     </div>
   </section>
@@ -918,8 +918,8 @@ function verrou(p){
   const art=mk("article","panel frag lock"),ico=mk("span","ico"),d=mk("div");
   ico.innerHTML='<i class="fi fi-br-lock"></i>';
   let quand;
-  if(p.date){const s=fmtJour.format(new Date(p.date+"T12:00:00"));quand="Apparaîtra le "+s+" à 20 h 30.";}
-  else quand="Apparaîtra le vendredi de cours qui suit la découverte du fragment "+roman(p.n-1)+".";
+  if(p.date){const[j,h]=p.date.split(" ");quand="Apparaîtra le "+fmtJour.format(new Date(j+"T12:00:00"))+" à "+h.replace(":"," h ")+".";}
+  else quand="Apparaîtra dès que le fragment "+roman(p.n-1)+" sera trouvé et validé.";
   d.append(mk("strong",null,"Fragment "+roman(p.n)+" · verrouillé"),mk("p",null,quand));
   art.append(ico,d);return art;
 }
